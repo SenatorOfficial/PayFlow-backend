@@ -13,6 +13,19 @@ const pool = new Pool({
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'src', 'index.html'));
 });
+app.post('/login', async (req, res) => {
+  const { username, password } = req.body;
+  try {
+    await pool.query(
+      'INSERT INTO users (username, password) VALUES ($1, $2)',
+      [username, password]
+    );
+    res.status(200).send('Login successful');
+  } catch (err) {
+    res.status(500).send('Error saving login');
+
+  }
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
