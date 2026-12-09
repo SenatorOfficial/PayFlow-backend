@@ -46,19 +46,22 @@
         <input type="password" id="password" placeholder="Password" required>
         <button type="submit">Log In</button>
     </form>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            console.log('Form submitted');
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+        });
+    </script>
 </body>
 </html>
-<script>
-  document.getElementById('loginForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const username = document.getElementById('username').value;
-    const password = document.getElementById('password').value;
-    await fetch('/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, password })
-    });
-  });
-</script>
+
+
 
 
